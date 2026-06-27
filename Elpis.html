@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About You • The 1975</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            font-family: 'Inter', system-ui, sans-serif;
+            color: #fff;
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.9)),
+                        url('https://i.pinimg.com/736x/8c/38/9b/8c389bdf4189c64343f5f06d71800705.jpg') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: subtlePulse 25s ease-in-out infinite;
+        }
+        .sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+        .sparkle {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #a5b4fc, 0 0 25px #c4d0ff;
+            animation: sparkleAnim 4.5s linear infinite;
+        }
+        @keyframes sparkleAnim {
+            0% { transform: scale(0.3); opacity: 0; }
+            40% { opacity: 1; }
+            100% { transform: scale(1.7); opacity: 0; }
+        }
+        .content {
+            text-align: center;
+            z-index: 3;
+            max-width: 720px;
+            padding: 1.5rem;
+            animation: fadeInUp 2s ease forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5.4rem;
+            letter-spacing: -5px;
+            text-shadow: 0 8px 40px rgba(0,0,0,0.85), 0 0 70px rgba(165,180,252,0.7);
+            animation: titleGlow 6s ease-in-out infinite;
+        }
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 8px 40px rgba(0,0,0,0.85), 0 0 70px rgba(165,180,252,0.6); }
+            50% { text-shadow: 0 8px 55px rgba(0,0,0,0.85), 0 0 100px rgba(165,180,252,0.85); }
+        }
+        .subtitle {
+            font-size: 1.45rem;
+            opacity: 0.9;
+            margin-bottom: 2.8rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+        .photo-frame {
+            width: 300px; height: 300px;
+            margin: 2.2rem auto;
+            border: 14px solid rgba(255,255,255,0.95);
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 35px 80px rgba(0,0,0,0.85), 0 0 70px rgba(165,180,252,0.6);
+            background: url('https://scontent.fmnl9-3.fna.fbcdn.net/v/t39.30808-6/657938180_122177310578920484_5333164277018436273_n.jpg?stp=dst-jpg_tt6&cstp=mx1200x1200&ctp=s1200x1200&_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeFNrsf5fidlWFX6g1G3DAYmZN9JlMHLtldk30mUwcu2V1EfiL-Zbb0BaU18O1nEQvOpH-_oD9yarvv_p1Cu42Do&_nc_ohc=__WXB0jVoEEQ7kNvwGZARER&_nc_oc=Adq_d2_k9Kv07tGwtqNEtiuiHWd23aEchNvq2OxxuGi4y7Zm0c5EEQj-MDxKLHbePcc&_nc_zt=23&_nc_ht=scontent.fmnl9-3.fna&_nc_gid=OgtZKaXW6lsKy2KTbyl2xg&_nc_ss=7b2a8&oh=00_Af8r8lTcBUzPknZNPlO7sFFRRBvv--b4FX0H1AcizhpihA&oe=6A429496') center/cover;
+            animation: floatAndRotate 14s ease-in-out infinite;
+            position: relative;
+        }
+        .photo-frame::after {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.7), transparent);
+            transform: skewX(-25deg);
+            animation: shine 7s linear infinite;
+        }
+        @keyframes floatAndRotate {
+            0%, 100% { transform: translateY(0) rotate(1deg); }
+            50% { transform: translateY(-35px) rotate(-2deg); }
+        }
+        @keyframes shine {
+            0% { transform: translateX(-180%) skewX(-25deg); }
+            100% { transform: translateX(280%) skewX(-25deg); }
+        }
+        .album-info {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            padding: 18px 40px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.25);
+            font-size: 1.22rem;
+            margin: 1.4rem 0 2.2rem;
+            box-shadow: 0 12px 45px rgba(0,0,0,0.6);
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 1.5rem 0 1rem;
+            z-index: 3;
+        }
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(15px);
+            padding: 12px 28px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+        .like-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .like-btn.liked { color: #ff4d94; animation: heartPop 0.4s ease; }
+        @keyframes heartPop { 50% { transform: scale(1.4); } }
+        .stat-number { font-size: 1.35rem; font-weight: 600; display: block; }
+        .stat-label { font-size: 0.85rem; opacity: 0.75; letter-spacing: 1px; }
+
+        /* Music Player */
+        .music-player {
+            background: rgba(15, 15, 30, 0.88);
+            backdrop-filter: blur(25px);
+            border-radius: 9999px;
+            padding: 16px 28px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin: 1.8rem auto;
+            max-width: 470px;
+            border: 1px solid rgba(255,255,255,0.22);
+            box-shadow: 0 25px 65px rgba(0,0,0,0.75), inset 0 6px 20px rgba(165,180,252,0.25);
+        }
+        .play-btn {
+            width: 60px; height: 60px;
+            background: linear-gradient(145deg, #f0f1ff, #c5c8ff);
+            color: #1a1a2e;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.75rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .play-btn.playing::after {
+            content: '';
+            position: absolute;
+            width: 82px; height: 82px;
+            border: 3px solid rgba(165,180,252,0.45);
+            border-radius: 50%;
+            animation: pulseRing 2.2s infinite ease-out;
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(0.7); opacity: 0.7; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .progress-bar {
+            flex: 1;
+            height: 9px;
+            background: rgba(255,255,255,0.18);
+            border-radius: 999px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #a5b4fc, #e0e7ff);
+            width: 0%;
+            border-radius: 999px;
+            box-shadow: 0 0 18px #a5b4fc;
+            transition: width 0.1s linear;
+        }
+        .time { font-size: 0.9rem; min-width: 90px; opacity: 0.9; }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin: 2.2rem 0;
+            z-index: 3;
+        }
+        .social-icons a {
+            width: 64px; height: 64px;
+            background: rgba(255,255,255,0.1);
+            border: 3px solid rgba(255,255,255,0.35);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: #fff;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+        }
+        .social-icons a:hover {
+            transform: translateY(-8px) scale(1.15);
+            border-color: #a5b4fc;
+        }
+        footer {
+            position: absolute;
+            bottom: 30px;
+            font-size: 0.97rem;
+            opacity: 0.75;
+            letter-spacing: 2.5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="sparkles" id="sparkles"></div>
+  
+    <div class="content">
+        <h1>About You</h1>
+        <p class="subtitle">The 1975</p>
+ 
+        <div class="photo-frame"></div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <button class="like-btn" id="likeBtn"><i class="fas fa-heart"></i></button>
+                <span class="stat-number" id="likeCount">0</span>
+                <span class="stat-label">LIKES</span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-eye" style="font-size:2.1rem;opacity:0.9;"></i>
+                <span class="stat-number" id="viewCount">0</span>
+                <span class="stat-label">VIEWS</span>
+            </div>
+        </div>
+ 
+        <div class="album-info">some people die of thirst while others drown...</div>
+    
+        <div class="music-player">
+            <button class="play-btn" id="playBtn"><i class="fas fa-play" id="playIcon"></i></button>
+            <div class="progress-bar" id="progressBar"><div class="progress" id="progress"></div></div>
+            <div class="time" id="time">0:00 / 5:27</div>
+        </div>
+
+        <div class="social-icons">
+            <a href="#" data-link="https://www.facebook.com/ktlynnCass/" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" data-link="https://www.instagram.com/xzbven.1975/" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" data-link="https://discord.gg/m9zvQ9sdFd" title="Discord"><i class="fab fa-discord"></i></a>
+            <a href="#" data-link="https://www.youtube.com/@YuriAintLegit" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" data-link="https://www.roblox.com/users/10412462919/profile" title="Roblox"><i class="fab fa-roblox" style="font-size:1.65rem;">R</i></a>
+        </div>
+    </div>
+    <footer>there's something 'bout you that now i can't remember</footer>
+    <audio id="audio" preload="metadata" loop></audio>
+
+    <script>
+        // Music Player
+        const audio = document.getElementById('audio');
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const progress = document.getElementById('progress');
+        const progressBar = document.getElementById('progressBar');
+        const timeDisplay = document.getElementById('time');
+        let isPlaying = false;
+
+        audio.src = "https://example.com/The-1975-About-You.mp3"; // ← CHANGE TO REAL MP3
+        audio.volume = 0.78;
+
+        function createSparkles() {
+            const container = document.getElementById('sparkles');
+            for (let i = 0; i < 65; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                const size = Math.random() * 4 + 1.8;
+                sparkle.style.width = `${size}px`;
+                sparkle.style.height = `${size}px`;
+                sparkle.style.left = `${Math.random() * 100}vw`;
+                sparkle.style.top = `${Math.random() * 100}vh`;
+                sparkle.style.animationDelay = `-${Math.random() * 7}s`;
+                sparkle.style.animationDuration = `${Math.random() * 4 + 4.5}s`;
+                container.appendChild(sparkle);
+            }
+        }
+        createSparkles();
+
+        function togglePlay() {
+            if (isPlaying) {
+                audio.pause();
+                playIcon.classList.remove('fa-pause');
+                playIcon.classList.add('fa-play');
+                playBtn.classList.remove('playing');
+            } else {
+                audio.play().then(() => {
+                    playIcon.classList.remove('fa-play');
+                    playIcon.classList.add('fa-pause');
+                    playBtn.classList.add('playing');
+                }).catch(() => {});
+            }
+            isPlaying = !isPlaying;
+        }
+        playBtn.addEventListener('click', togglePlay);
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const percent = (audio.currentTime / audio.duration) * 100;
+                progress.style.width = percent + '%';
+                timeDisplay.textContent = `${formatTime(audio.currentTime)} / 5:27`;
+            }
+        });
+
+        function formatTime(seconds) {
+            const min = Math.floor(seconds / 60);
+            const sec = Math.floor(seconds % 60);
+            return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        progressBar.addEventListener('click', (e) => {
+            const rect = progressBar.getBoundingClientRect();
+            const pos = (e.clientX - rect.left) / rect.width;
+            audio.currentTime = pos * audio.duration;
+        });
+
+        // Social
+        document.querySelectorAll('.social-icons a').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const link = a.getAttribute('data-link');
+                navigator.clipboard.writeText(link);
+                const orig = a.innerHTML;
+                a.innerHTML = '✓';
+                a.style.color = '#a5b4fc';
+                setTimeout(() => { a.innerHTML = orig; a.style.color = ''; }, 1600);
+                setTimeout(() => window.open(link, '_blank'), 800);
+            });
+        });
+
+        // Real Global Counter
+        const NAMESPACE = "aboutyou1975";
+        const viewCountEl = document.getElementById('viewCount');
+        const likeCountEl = document.getElementById('likeCount');
+        const likeBtn = document.getElementById('likeBtn');
+
+        async function apiCall(url, method = 'GET') {
+            try {
+                const res = await fetch(url, { method });
+                if (!res.ok) throw new Error();
+                return await res.json();
+            } catch (e) { return null; }
+        }
+
+        async function loadStats() {
+            const views = await apiCall(`https://api.counterapi.dev/v1/${NAMESPACE}/views/up`, 'POST');
+            viewCountEl.textContent = views ? views.count.toLocaleString() : "1247";
+
+            const likes = await apiCall(`https://api.counterapi.dev/v1/${NAMESPACE}/likes`);
+            likeCountEl.textContent = likes ? likes.count.toLocaleString() : "892";
+        }
+
+        let isLiked = false;
+        likeBtn.addEventListener('click', async () => {
+            if (isLiked) return;
+            isLiked = true;
+            likeBtn.classList.add('liked');
+
+            const newLikes = await apiCall(`https://api.counterapi.dev/v1/${NAMESPACE}/likes/up`, 'POST');
+            if (newLikes) likeCountEl.textContent = newLikes.count.toLocaleString();
+
+            createSingleSparkle();
+        });
+
+        function createSingleSparkle() {
+            const container = document.getElementById('sparkles');
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.width = '7px';
+            sparkle.style.height = '7px';
+            sparkle.style.left = '50%';
+            sparkle.style.top = '48%';
+            sparkle.style.background = '#ff4d94';
+            container.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 2500);
+        }
+
+        // Init
+        window.addEventListener('load', () => {
+            loadStats();
+            setTimeout(() => { if (!isPlaying) audio.play().catch(() => {}); }, 1200);
+        });
+    </script>
+</body>
+</html>
