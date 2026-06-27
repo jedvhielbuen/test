@@ -118,7 +118,6 @@
             padding: 12px 28px;
             border-radius: 50px;
             border: 1px solid rgba(255,255,255,0.2);
-            transition: all 0.3s ease;
         }
         .like-btn {
             background: none;
@@ -128,8 +127,15 @@
             cursor: pointer;
             transition: all 0.3s ease;
         }
-        .like-btn.liked { color: #ff4d94; animation: heartPop 0.4s ease; }
-        @keyframes heartPop { 50% { transform: scale(1.4); } }
+        .like-btn.liked {
+            color: #ff4d94;
+            animation: heartPop 0.4s ease;
+        }
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+            100% { transform: scale(1); }
+        }
         .stat-number { font-size: 1.35rem; font-weight: 600; display: block; }
         .stat-label { font-size: 0.85rem; opacity: 0.75; letter-spacing: 1px; }
 
@@ -275,7 +281,7 @@
         const timeDisplay = document.getElementById('time');
         let isPlaying = false;
 
-        audio.src = "https://example.com/The-1975-About-You.mp3"; // ← CHANGE TO REAL MP3
+        audio.src = "https://example.com/The-1975-About-You.mp3"; // CHANGE TO REAL MP3 LINK
         audio.volume = 0.78;
 
         function createSparkles() {
@@ -332,7 +338,7 @@
             audio.currentTime = pos * audio.duration;
         });
 
-        // Social
+        // Social links
         document.querySelectorAll('.social-icons a').forEach(a => {
             a.addEventListener('click', e => {
                 e.preventDefault();
@@ -346,7 +352,7 @@
             });
         });
 
-        // Real Global Counter
+        // REAL GLOBAL COUNTER (Fixed & Instant Update)
         const NAMESPACE = "aboutyou1975";
         const viewCountEl = document.getElementById('viewCount');
         const likeCountEl = document.getElementById('likeCount');
@@ -354,18 +360,22 @@
 
         async function apiCall(url, method = 'GET') {
             try {
-                const res = await fetch(url, { method });
+                const res = await fetch(url, { method: method });
                 if (!res.ok) throw new Error();
                 return await res.json();
-            } catch (e) { return null; }
+            } catch (e) {
+                return null;
+            }
         }
 
         async function loadStats() {
-            const views = await apiCall(`https://api.counterapi.dev/v1/${NAMESPACE}/views/up`, 'POST');
-            viewCountEl.textContent = views ? views.count.toLocaleString() : "1247";
+            // Views
+            const viewData = await apiCall(`https://api.counterapi.dev/v1/${NAMESPACE}/views/up`, 'POST');
+            if (viewData) viewCountEl.textContent = viewData.count.toLocaleString();
 
-            const likes = await apiCall(`https://api.counterapi.dev/v1/${NAMESPACE}/likes`);
-            likeCountEl.textContent = likes ? likes.count.toLocaleString() : "892";
+            // Likes
+            const likeData = await apiCall(`https://api.counterapi.dev/v1/${NAMESPACE}/likes`);
+            if (likeData) likeCountEl.textContent = likeData.count.toLocaleString();
         }
 
         let isLiked = false;
@@ -374,8 +384,11 @@
             isLiked = true;
             likeBtn.classList.add('liked');
 
-            const newLikes = await apiCall(`https://api.counterapi.dev/v1/${NAMESPACE}/likes/up`, 'POST');
-            if (newLikes) likeCountEl.textContent = newLikes.count.toLocaleString();
+            // Instant update
+            const likeData = await apiCall(`https://api.counterapi.dev/v1/${NAMESPACE}/likes/up`, 'POST');
+            if (likeData) {
+                likeCountEl.textContent = likeData.count.toLocaleString();
+            }
 
             createSingleSparkle();
         });
@@ -384,19 +397,22 @@
             const container = document.getElementById('sparkles');
             const sparkle = document.createElement('div');
             sparkle.className = 'sparkle';
-            sparkle.style.width = '7px';
-            sparkle.style.height = '7px';
+            sparkle.style.width = '8px';
+            sparkle.style.height = '8px';
             sparkle.style.left = '50%';
-            sparkle.style.top = '48%';
+            sparkle.style.top = '45%';
             sparkle.style.background = '#ff4d94';
+            sparkle.style.boxShadow = '0 0 20px #ff4d94';
             container.appendChild(sparkle);
             setTimeout(() => sparkle.remove(), 2500);
         }
 
-        // Init
+        // Initialize
         window.addEventListener('load', () => {
             loadStats();
-            setTimeout(() => { if (!isPlaying) audio.play().catch(() => {}); }, 1200);
+            setTimeout(() => {
+                if (!isPlaying) audio.play().catch(() => {});
+            }, 800);
         });
     </script>
 </body>
